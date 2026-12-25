@@ -9,7 +9,7 @@ An attendance app for Karnataka government schools, Pre-KG to Class 10. It works
 
 **Built with:** MongoDB, Express, React and Node.js, as an installable PWA using IndexedDB and Workbox.
 
-**[Watch the demo video](docs/haajari-demo.mp4)** · [Run it on your computer](#run-it-on-your-computer) · [Demo logins](#demo-logins)
+**[Try the live app](https://haajari.onrender.com/login)** · [Watch the demo video](docs/haajari-demo.mp4) · [Run it on your computer](#run-it-on-your-computer) · [Demo logins](#demo-logins)
 
 Going live: [docs/DEPLOY.md](docs/DEPLOY.md) · Demo day: [docs/DEMO.md](docs/DEMO.md) · Teacher test kit: [docs/USABILITY-TEST.md](docs/USABILITY-TEST.md)
 
