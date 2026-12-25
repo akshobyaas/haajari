@@ -1,14 +1,15 @@
-# Haajari — digital attendance for schools
+# Haajari: digital attendance for schools
 
-MERN web app for Karnataka government schools, Pre-KG to Class 10. Kannada first, also English and Hindi.
+An attendance app for Karnataka government schools, Pre-KG to Class 10. It works without internet and is Kannada first, with English and Hindi.
 
-**Status: all 5 phases complete.**
-- Phase 1, Foundation: login, roles, school setup, classes, students, spreadsheet import, three languages.
-- Phase 2, Offline marking: one-tap marking that works with no internet and syncs later with no duplicates.
-- Phase 3, Parents and pre-primary: absence alerts with one-tap replies, leave requests, LKG–UKG arrival and pickup with QR passes.
-- Phase 4, Insights: live dashboard, emergency headcount, mid-day meal count, children to follow up, monthly register (print/PDF and Excel), shortage list, SATS export.
+- **Teachers** mark a class with one tap per child, even offline. Marks sync later with no duplicates.
+- **Parents** get absence alerts with one-tap replies, send leave requests, and use QR passes for LKG–UKG pickup.
+- **Headmasters** see a live dashboard, emergency headcount, mid-day meal count, children to follow up and a shortage list.
+- **School records** come out as a monthly register (print, PDF or Excel) and a SATS export. Student lists can be imported from a spreadsheet.
 
-- Phase 5, Polish and demo: dark mode, confetti, low-data mode, faster first load, field test on a throttled low-end phone, load test, one-service deployment, demo script and backup video.
+**Built with:** MongoDB, Express, React and Node.js, as an installable PWA using IndexedDB and Workbox.
+
+**[Watch the demo video](docs/haajari-demo.mp4)** · [Run it on your computer](#run-it-on-your-computer) · [Demo logins](#demo-logins)
 
 Going live: [docs/DEPLOY.md](docs/DEPLOY.md) · Demo day: [docs/DEMO.md](docs/DEMO.md) · Teacher test kit: [docs/USABILITY-TEST.md](docs/USABILITY-TEST.md)
 
