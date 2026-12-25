@@ -94,6 +94,7 @@ The same UDISE code cannot be registered twice, nor the same email or mobile. Th
 
 ```bash
 npm test                      # API tests
+npm --prefix client test      # offline sync tests
 npm --prefix server run lint  # lint the API
 npm --prefix client run lint  # lint the app
 ```
