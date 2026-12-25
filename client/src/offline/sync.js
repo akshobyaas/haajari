@@ -27,6 +27,7 @@ export async function saveMarks({ classId, date, period, statuses, serverMarks =
 
 let running = null;
 let again = false; // marks saved while a sync was already running
+let notifySent = () => {}; // set by startBackgroundSync
 
 /** Push every unsynced batch to the server. Safe to call often; runs one at a time. */
 export function syncNow() {
@@ -68,6 +69,7 @@ export function syncNow() {
         }
       }
     }
+    if (sent) notifySent();
     return { sent };
   })().finally(() => {
     running = null;
@@ -91,9 +93,11 @@ export async function discardBatch({ classId, date, period }) {
 }
 
 let started = false;
-export function startBackgroundSync() {
+/** onSent runs each time the server accepts marks, so screens can refresh what they show. */
+export function startBackgroundSync(onSent) {
   if (started) return;
   started = true;
+  notifySent = onSent;
   window.addEventListener('online', () => syncNow());
   document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && syncNow());
   setInterval(() => syncNow(), 20_000);

@@ -1,10 +1,12 @@
 import { useEffect, lazy, Suspense } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import ErrorBoundary from './components/layout/ErrorBoundary';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { useAuth, homeFor } from './stores/auth';
 import Toaster from './components/ui/Toast';
 import { Skeleton } from './components/ui';
 import Login from './pages/Login';
+import { keys } from './api/keys';
 
 // Every screen except Login loads on demand; after the first visit the service worker keeps them all on the phone.
 const AppShell = lazy(() => import('./components/layout/AppShell'));
@@ -39,11 +41,12 @@ function Guard({ role, children }) {
 export default function App() {
   const user = useAuth((s) => s.user);
   const { pathname } = useLocation();
+  const qc = useQueryClient();
   useEffect(() => {
     if (!user) return;
-    if (user.role === 'teacher' || user.role === 'admin') import('./offline/sync').then((m) => m.startBackgroundSync());
+    if (user.role === 'teacher' || user.role === 'admin') import('./offline/sync').then((m) => m.startBackgroundSync(() => qc.invalidateQueries({ queryKey: keys.classes })));
     import('./lib/push').then((m) => m.refreshPush());
-  }, [user]);
+  }, [user, qc]);
   return (
     <>
       {/* Teachers on 3G download only what the morning register needs; other screens load when opened. */}

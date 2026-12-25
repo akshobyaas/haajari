@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useParams, useNavigate, useSearchParams, Link } from 'react-router-dom';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'motion/react';
@@ -32,7 +32,6 @@ export default function MarkAttendance() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const toast = useToast((s) => s.show);
-  const qc = useQueryClient();
 
   const date = params.get('date') || '';
   const roster = useQuery({ queryKey: keys.rosterFor(id, date), queryFn: () => loadRoster(id, date || undefined), retry: false });
@@ -101,7 +100,6 @@ export default function MarkAttendance() {
     await saveMarks({ classId: id, date: theDate, period, statuses, serverMarks, editReason });
     setDraft({});
     setReasonOpen(false);
-    qc.invalidateQueries({ queryKey: keys.classes });
     if (firstSave) setDone({ present: counts.P + counts.L, total: students.length });
     else toast(navigator.onLine ? t('mark.savedServer') : t('mark.savedPhone'));
   };
